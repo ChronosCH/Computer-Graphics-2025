@@ -1,0 +1,128 @@
+Begin Material
+
+Material RedPhong 1
+Prop diffuseColor RGB 0.65 0.05 0.05
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material GreenPhong 1
+Prop diffuseColor RGB 0.12 0.45 0.15
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material WhitePhong 1
+Prop diffuseColor RGB 0.73 0.73 0.73
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material WhiteCook 3
+Prop baseColor RGB 0.73 0.73 0.73
+Prop roughness Float 1.0
+Prop metallic Float 0.0
+
+Material TinCook 3
+Prop baseColor RGB 0.72 0.74 0.78
+Prop roughness Float 0.30
+Prop metallic Float 1.0
+
+Material CopperCook 3
+Prop baseColor RGB 0.97 0.63 0.46
+Prop roughness Float 0.20
+Prop metallic Float 1.0
+
+Material CarbonCook 3
+Prop baseColor RGB 0.12 0.12 0.14
+Prop roughness Float 0.58
+Prop metallic Float 0.0
+
+Material IronCook 3
+Prop baseColor RGB 0.82 0.84 0.86
+Prop roughness Float 0.34
+Prop metallic Float 1.0
+
+End
+
+Begin Model
+
+Model Wall
+Translation 0.0 0.0 1028.0
+
+Plane LeftWall RedPhong
+N  -1.0 0.0 0.0
+P 278.0 278.0 278.0
+U 0 -556.0 0
+V 0 0 -556.0
+
+Plane RightWall GreenPhong
+N 1.0 0.0 0.0
+P -278.0 278.0 278
+U 0 -556 0
+V 0 0 -556.0
+
+Plane TopWall WhitePhong
+N 0.0 -1.0 0.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BottomWall WhitePhong
+N 0.0 1.0 0.0
+P 278.0 -278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BackWall WhitePhong
+N 0.0 0.0 -1.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 -556 0
+
+End
+
+# -----------------------------
+# 四球：全部落地 (y = -278 + R)，前后两排，左右对称
+# 前排（靠近开口，z=820）：Carbon(R=60) 左，Tin(R=50) 右
+Begin Model
+Model CarbonSphere
+Translation -80 -218 820       # -278+60=-218
+Sphere CarbonBall CarbonCook
+N 0 0 1
+P 0 0 0
+R 60
+End
+
+Begin Model
+Model TinSphere
+Translation 80 -228 820        # -278+50=-228
+Sphere TinBall TinCook
+N 0 0 1
+P 0 0 0
+R 50
+End
+
+# 后排（更靠后，z=1000）：Copper(R=70) 左，Iron(R=55) 右
+Begin Model
+Model CopperSphere
+Translation -160 -208 1000     # -278+70=-208
+Sphere CopperBall CopperCook
+N 0 0 1
+P 0 0 0
+R 70
+End
+
+Begin Model
+Model IronSphere
+Translation 160 -223 1000      # -278+55=-223
+Sphere IronBall IronCook
+N 0 0 1
+P 0 0 0
+R 55
+End
+# -----------------------------
+
+
+Begin Light
+Point TopLight
+IRV 1.0 1.0 1.0
+P 0 273 1028
+End

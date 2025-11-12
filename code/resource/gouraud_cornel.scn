@@ -1,0 +1,165 @@
+# Gouraud Shading version of Cornell Box scene
+# 使用Gouraud着色方式的Cornell Box场景，方便与Phong版本对比
+
+Begin Material
+
+Material WhiteGouraud 2
+Prop diffuseColor RGB 0.73 0.73 0.73
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material RedGouraud 2
+Prop diffuseColor RGB 0.65 0.05 0.05
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material GreenGouraud 2
+Prop diffuseColor RGB 0.12 0.45 0.15
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material BlueSphereGouraud 2
+Prop diffuseColor RGB 0.3 0.4 0.5
+Prop specularColor RGB 1 1 1
+Prop specularEx Float 10
+
+Material RoughPlasticGouraud 2
+Prop diffuseColor RGB 0.8 0.1 0.1
+Prop specularColor RGB 0.2 0.2 0.2
+Prop specularEx Float 8
+
+Material SmoothMetalGouraud 2
+Prop diffuseColor RGB 0.2 0.2 0.2
+Prop specularColor RGB 1.0 0.84 0.0
+Prop specularEx Float 128
+
+Material RoughMetalGouraud 2
+Prop diffuseColor RGB 0.3 0.3 0.3
+Prop specularColor RGB 0.95 0.64 0.54
+Prop specularEx Float 32
+
+End
+
+Begin Model
+
+Model Wall
+Translation 0.0 0.0 1028.0
+
+Plane LeftWall RedGouraud
+N  -1.0 0.0 0.0
+P 278.0 278.0 278.0
+U 0 -556.0 0
+V 0 0 -556.0
+
+Plane RightWall GreenGouraud
+N 1.0 0.0 0.0
+P -278.0 278.0 278
+U 0 -556 0
+V 0 0 -556.0
+
+Plane TopWall WhiteGouraud
+N 0.0 -1.0 0.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BottomWall WhiteGouraud
+N 0.0 1.0 0.0
+P 278.0 -278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BackWall WhiteGouraud
+N 0.0 0.0 -1.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 -556 0
+
+End
+
+Begin Model
+
+Model Sphere
+Translation -100 -228 1100
+
+Sphere Sphere BlueSphereGouraud
+N 0 0 1
+P 0 0 0
+R 50
+
+End
+
+Begin Model
+
+Model RoughPlasticSphere
+Translation 100 -150 950
+
+Sphere PlasticBall RoughPlasticGouraud
+N 0 0 1
+P 0 0 0
+R 60
+
+End
+
+Begin Model
+
+Model SmoothMetalSphere
+Translation -120 0 850
+
+Sphere GoldBall SmoothMetalGouraud
+N 0 0 1
+P 0 0 0
+R 70
+
+End
+
+Begin Model
+
+Model RoughMetalSphere
+Translation 120 100 750
+
+Sphere CopperBall RoughMetalGouraud
+N 0 0 1
+P 0 0 0
+R 55
+
+End
+
+Begin Model
+
+Model Pyramid
+Translation 150 -78 900
+
+Triangle Bottom WhiteGouraud
+N 0 1 0
+V1 -50 -200 50
+V2 50 -200 50
+V3 0 -200 -50
+
+Triangle T1 WhiteGouraud
+N -0.891953 0.0743294 -0.445977
+V1 -50 -200 50
+V2 0 -200 -50
+V3 0 100 0
+
+Triangle T2 WhiteGouraud
+N 0.891953 0.0743294 -0.445977
+V1 0 -200 -50
+V2 50 -200 50
+V3 0 100 0
+
+Triangle T3 WhiteGouraud
+N 0 0.164399 0.986394
+V1 -50 -200 50
+V2 50 -200 50
+V3 0 100 0
+
+End
+
+Begin Light
+
+Point TopLight
+IRV 1.0 1.0 1.0
+P 0 273 1028
+
+End

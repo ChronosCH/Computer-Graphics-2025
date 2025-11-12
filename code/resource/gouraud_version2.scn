@@ -1,0 +1,127 @@
+# Gouraud Shading version of Cornell Box scene
+# 使用Gouraud着色方式的Cornell Box场景，优化布局：四球前后两排且均落地、金字塔后置避免重合
+
+Begin Material
+
+Material WhiteGouraud 2
+Prop diffuseColor RGB 0.73 0.73 0.73
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material RedGouraud 2
+Prop diffuseColor RGB 0.65 0.05 0.05
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material GreenGouraud 2
+Prop diffuseColor RGB 0.12 0.45 0.15
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material BlueSphereGouraud 2
+Prop diffuseColor RGB 0.3 0.4 0.5
+Prop specularColor RGB 1 1 1
+Prop specularEx Float 10
+
+Material RoughPlasticGouraud 2
+Prop diffuseColor RGB 0.8 0.1 0.1
+Prop specularColor RGB 0.2 0.2 0.2
+Prop specularEx Float 8
+
+Material SmoothMetalGouraud 2
+Prop diffuseColor RGB 0.2 0.2 0.2
+Prop specularColor RGB 1.0 0.84 0.0
+Prop specularEx Float 128
+
+Material RoughMetalGouraud 2
+Prop diffuseColor RGB 0.3 0.3 0.3
+Prop specularColor RGB 0.95 0.64 0.54
+Prop specularEx Float 32
+
+End
+
+Begin Model
+
+Model Wall
+Translation 0.0 0.0 1028.0
+
+Plane LeftWall RedGouraud
+N  -1.0 0.0 0.0
+P 278.0 278.0 278.0
+U 0 -556.0 0
+V 0 0 -556.0
+
+Plane RightWall GreenGouraud
+N 1.0 0.0 0.0
+P -278.0 278.0 278
+U 0 -556 0
+V 0 0 -556.0
+
+Plane TopWall WhiteGouraud
+N 0.0 -1.0 0.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BottomWall WhiteGouraud
+N 0.0 1.0 0.0
+P 278.0 -278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BackWall WhiteGouraud
+N 0.0 0.0 -1.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 -556 0
+
+End
+
+# -----------------------------
+# 四球：全部“落地”(y = -278 + R)，前后两排，左右对称
+# 后排（更靠近后墙）：金/铜
+Begin Model
+Model SmoothMetalSphere     # GoldBall，R=70
+Translation -160 -208 1000  # x=-160, y=-278+70, z=1000
+Sphere GoldBall SmoothMetalGouraud
+N 0 0 1
+P 0 0 0
+R 70
+End
+
+Begin Model
+Model RoughMetalSphere      # CopperBall，R=55
+Translation 160 -223 1000   # x=160, y=-278+55, z=1000
+Sphere CopperBall RoughMetalGouraud
+N 0 0 1
+P 0 0 0
+R 55
+End
+
+# 前排（更靠近开口）：塑料/蓝球
+Begin Model
+Model RoughPlasticSphere    # PlasticBall，R=60
+Translation -80 -218 820    # x=-80, y=-278+60, z=820
+Sphere PlasticBall RoughPlasticGouraud
+N 0 0 1
+P 0 0 0
+R 60
+End
+
+Begin Model
+Model Sphere                # BlueSphere，R=50
+Translation 80 -228 820     # x=80, y=-278+50, z=820
+Sphere Sphere BlueSphereGouraud
+N 0 0 1
+P 0 0 0
+R 50
+End
+# -----------------------------
+
+
+
+Begin Light
+Point TopLight
+IRV 1.0 1.0 1.0
+P 0 273 1028
+End

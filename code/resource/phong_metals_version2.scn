@@ -1,0 +1,134 @@
+# Cornell-style Phong scene with metallic spheres (tin, copper, carbon, iron)
+# 保持Cornell Box几何，仅替换球体材质，便于材质对比
+
+Begin Material
+
+Material WhitePhong 1
+Prop diffuseColor RGB 0.73 0.73 0.73
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material RedPhong 1
+Prop diffuseColor RGB 0.65 0.05 0.05
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material GreenPhong 1
+Prop diffuseColor RGB 0.12 0.45 0.15
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material TinPhong 1
+Prop diffuseColor RGB 0.70 0.71 0.75
+Prop specularColor RGB 0.54 0.50 0.45
+Prop specularEx Float 64
+Prop ior Vec3 2.50 2.45 2.30
+Prop absorption Vec3 3.30 3.10 2.70
+
+Material CopperPhong 1
+Prop diffuseColor RGB 0.80 0.44 0.31
+Prop specularColor RGB 0.96 0.64 0.54
+Prop specularEx Float 96
+Prop ior Vec3 0.66 0.98 1.35
+Prop absorption Vec3 2.62 2.35 2.17
+
+Material CarbonPhong 1
+Prop diffuseColor RGB 0.18 0.18 0.20
+Prop specularColor RGB 0.08 0.08 0.09
+Prop specularEx Float 24
+Prop ior Vec3 2.70 2.82 2.67
+Prop absorption Vec3 1.20 1.30 1.35
+
+Material IronPhong 1
+Prop diffuseColor RGB 0.63 0.63 0.65
+Prop specularColor RGB 0.56 0.57 0.58
+Prop specularEx Float 48
+Prop ior Vec3 2.91 2.80 2.69
+Prop absorption Vec3 3.28 3.03 2.88
+
+End
+
+Begin Model
+
+Model Wall
+Translation 0.0 0.0 1028.0
+
+Plane LeftWall RedPhong
+N  -1.0 0.0 0.0
+P 278.0 278.0 278.0
+U 0 -556.0 0
+V 0 0 -556.0
+
+Plane RightWall GreenPhong
+N 1.0 0.0 0.0
+P -278.0 278.0 278
+U 0 -556 0
+V 0 0 -556.0
+
+Plane TopWall WhitePhong
+N 0.0 -1.0 0.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BottomWall WhitePhong
+N 0.0 1.0 0.0
+P 278.0 -278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BackWall WhitePhong
+N 0.0 0.0 -1.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 -556 0
+
+End
+
+# -----------------------------
+# 四球：全部落地 (y = -278 + R)
+# 前排（靠近开口，z=820）：Carbon 左，Tin 右
+Begin Model
+Model CarbonSphere
+Translation -80 -218 820           # R=60 -> y=-278+60=-218
+Sphere CarbonBall CarbonPhong
+N 0 0 1
+P 0 0 0
+R 60
+End
+
+Begin Model
+Model TinSphere
+Translation 80 -228 820            # R=50 -> y=-278+50=-228
+Sphere TinBall TinPhong
+N 0 0 1
+P 0 0 0
+R 50
+End
+
+# 后排（更靠后，z=1000）：Copper 左，Iron 右
+Begin Model
+Model CopperSphere
+Translation -160 -208 1000         # R=70 -> y=-278+70=-208
+Sphere CopperBall CopperPhong
+N 0 0 1
+P 0 0 0
+R 70
+End
+
+Begin Model
+Model IronSphere
+Translation 160 -223 1000          # R=55 -> y=-278+55=-223
+Sphere IronBall IronPhong
+N 0 0 1
+P 0 0 0
+R 55
+End
+# -----------------------------
+
+
+Begin Light
+Point TopLight
+IRV 1.0 1.0 1.0
+P 0 273 1028
+End

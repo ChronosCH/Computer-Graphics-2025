@@ -1,0 +1,123 @@
+Begin Material
+
+Material WhitePhong 1
+Prop diffuseColor RGB 0.73 0.73 0.73
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material RedPhong 1
+Prop diffuseColor RGB 0.65 0.05 0.05
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material GreenPhong 1
+Prop diffuseColor RGB 0.12 0.45 0.15
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+Material BlueSpherePhong 1
+Prop diffuseColor RGB 0.3 0.4 0.5
+Prop specularColor RGB 1 1 1
+Prop specularEx Float 10
+
+Material RoughPlasticPhong 1
+Prop diffuseColor RGB 0.8 0.1 0.1
+Prop specularColor RGB 0.2 0.2 0.2
+Prop specularEx Float 8
+
+Material SmoothMetalPhong 1
+Prop diffuseColor RGB 0.2 0.2 0.2
+Prop specularColor RGB 1.0 0.84 0.0
+Prop specularEx Float 128
+
+Material RoughMetalPhong 1
+Prop diffuseColor RGB 0.3 0.3 0.3
+Prop specularColor RGB 0.95 0.64 0.54
+Prop specularEx Float 32
+
+End
+
+Begin Model
+
+Model Wall
+Translation 0.0 0.0 1028.0
+
+Plane LeftWall RedPhong
+N  -1.0 0.0 0.0
+P 278.0 278.0 278.0
+U 0 -556.0 0
+V 0 0 -556.0
+
+Plane RightWall GreenPhong
+N 1.0 0.0 0.0
+P -278.0 278.0 278
+U 0 -556 0
+V 0 0 -556.0
+
+Plane TopWall WhitePhong
+N 0.0 -1.0 0.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BottomWall WhitePhong
+N 0.0 1.0 0.0
+P 278.0 -278.0 278
+U -556 0 0
+V 0 0 -556
+
+Plane BackWall WhitePhong
+N 0.0 0.0 -1.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 -556 0
+
+End
+
+# -----------------------------
+# 四球（全部落地 y = -278 + R）
+# 后排：金/铜（z=1000），左右对称
+Begin Model
+Model SmoothMetalSphere
+Translation -160 -208 1000   # GoldBall, R=70 -> -278+70=-208
+Sphere GoldBall SmoothMetalPhong
+N 0 0 1
+P 0 0 0
+R 70
+End
+
+Begin Model
+Model RoughMetalSphere
+Translation 160 -223 1000    # CopperBall, R=55 -> -278+55=-223
+Sphere CopperBall RoughMetalPhong
+N 0 0 1
+P 0 0 0
+R 55
+End
+
+# 前排：塑料/蓝（z=820），左右对称
+Begin Model
+Model RoughPlasticSphere
+Translation -80 -218 820     # PlasticBall, R=60 -> -278+60=-218
+Sphere PlasticBall RoughPlasticPhong
+N 0 0 1
+P 0 0 0
+R 60
+End
+
+Begin Model
+Model Sphere
+Translation 80 -228 820      # BlueSphere, R=50 -> -278+50=-228
+Sphere Sphere BlueSpherePhong
+N 0 0 1
+P 0 0 0
+R 50
+End
+# -----------------------------
+
+
+Begin Light
+Point TopLight
+IRV 1.0 1.0 1.0
+P 0 273 1028
+End

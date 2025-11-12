@@ -1,0 +1,197 @@
+# Cornell-style Phong scene with metallic spheres (tin, copper, carbon, iron)
+# 保持Cornell Box几何，仅替换球体材质，方便与原版对比
+# 这是一个基于Cornell Box的Phong光照模型场景，包含多种金属材质的球体，便于材质对比
+
+Begin Material
+
+# 白色漫反射材质，带有微弱高光
+Material WhitePhong 1
+Prop diffuseColor RGB 0.73 0.73 0.73      # 漫反射颜色
+Prop specularColor RGB 0.04 0.04 0.04     # 高光颜色
+Prop specularEx Float 32                  # 高光指数
+
+# 红色漫反射材质
+Material RedPhong 1
+Prop diffuseColor RGB 0.65 0.05 0.05
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+# 绿色漫反射材质
+Material GreenPhong 1
+Prop diffuseColor RGB 0.12 0.45 0.15
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+# 锡金属材质，具有较高的高光和折射率
+Material TinPhong 1
+Prop diffuseColor RGB 0.70 0.71 0.75      # 漫反射颜色
+Prop specularColor RGB 0.54 0.50 0.45     # 高光颜色
+Prop specularEx Float 64                  # 高光指数
+Prop ior Vec3 2.50 2.45 2.30              # 折射率（RGB）
+Prop absorption Vec3 3.30 3.10 2.70       # 吸收系数（RGB）
+
+# 铜金属材质
+Material CopperPhong 1
+Prop diffuseColor RGB 0.80 0.44 0.31
+Prop specularColor RGB 0.96 0.64 0.54
+Prop specularEx Float 96
+Prop ior Vec3 0.66 0.98 1.35
+Prop absorption Vec3 2.62 2.35 2.17
+
+# 碳（金刚石/石墨）材质
+Material CarbonPhong 1
+Prop diffuseColor RGB 0.18 0.18 0.20
+Prop specularColor RGB 0.08 0.08 0.09
+Prop specularEx Float 24
+Prop ior Vec3 2.70 2.82 2.67
+Prop absorption Vec3 1.20 1.30 1.35
+
+# 铁金属材质
+Material IronPhong 1
+Prop diffuseColor RGB 0.63 0.63 0.65
+Prop specularColor RGB 0.56 0.57 0.58
+Prop specularEx Float 48
+Prop ior Vec3 2.91 2.80 2.69
+Prop absorption Vec3 3.28 3.03 2.88
+
+End
+
+Begin Model
+
+# Cornell Box墙体模型
+Model Wall
+Translation 0.0 0.0 1028.0                # 整体平移到场景后方
+
+# 左墙（红色）
+Plane LeftWall RedPhong
+N  -1.0 0.0 0.0                          # 法线指向-x
+P 278.0 278.0 278.0                      # 起始点
+U 0 -556.0 0                             # U方向向量
+V 0 0 -556.0                             # V方向向量
+
+# 右墙（绿色）
+Plane RightWall GreenPhong
+N 1.0 0.0 0.0
+P -278.0 278.0 278
+U 0 -556 0
+V 0 0 -556.0
+
+# 顶部（白色）
+Plane TopWall WhitePhong
+N 0.0 -1.0 0.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 0 -556
+
+# 底部（白色）
+Plane BottomWall WhitePhong
+N 0.0 1.0 0.0
+P 278.0 -278.0 278
+U -556 0 0
+V 0 0 -556
+
+# 背面（白色）
+Plane BackWall WhitePhong
+N 0.0 0.0 -1.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 -556 0
+
+End
+
+Begin Model
+
+# 锡球体模型
+Model TinSphere
+Translation -100 -228 1100                # 球体位置
+
+Sphere TinBall TinPhong
+N 0 0 1                                   # 球体法线（无实际意义）
+P 0 0 0                                   # 球心
+R 50                                      # 半径
+
+End
+
+Begin Model
+
+# 碳球体模型
+Model CarbonSphere
+Translation 100 -150 950
+
+Sphere CarbonBall CarbonPhong
+N 0 0 1
+P 0 0 0
+R 60
+
+End
+
+Begin Model
+
+# 铜球体模型
+Model CopperSphere
+Translation -120 0 850
+
+Sphere CopperBall CopperPhong
+N 0 0 1
+P 0 0 0
+R 70
+
+End
+
+Begin Model
+
+# 铁球体模型
+Model IronSphere
+Translation 120 100 750
+
+Sphere IronBall IronPhong
+N 0 0 1
+P 0 0 0
+R 55
+
+End
+
+Begin Model
+
+# 金字塔模型（由四个三角形组成）
+Model Pyramid
+Translation 150 -78 900
+
+# 底面三角形
+Triangle Bottom WhitePhong
+N 0 1 0
+V1 -50 -200 50
+V2 50 -200 50
+V3 0 -200 -50
+
+# 侧面三角形1
+Triangle T1 WhitePhong
+N -0.891953 0.0743294 -0.445977
+V1 -50 -200 50
+V2 0 -200 -50
+V3 0 100 0
+
+# 侧面三角形2
+Triangle T2 WhitePhong
+N 0.891953 0.0743294 -0.445977
+V1 0 -200 -50
+V2 50 -200 50
+V3 0 100 0
+
+# 侧面三角形3
+Triangle T3 WhitePhong
+N 0 0.164399 0.986394
+V1 -50 -200 50
+V2 50 -200 50
+V3 0 100 0
+
+End
+
+Begin Light
+
+# 顶部点光源
+Point TopLight
+IRV 1.0 1.0 1.0                          # 光源强度（RGB）
+P 0 273 1028                             # 光源位置
+
+End

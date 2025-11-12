@@ -1,0 +1,213 @@
+# Cook-Torrance Cornell scene with metallic spheres (tin, copper, carbon, iron)
+# ============================================================================
+# SCN 语法速览（所有关键字区分大小写，'#' 开头的整行注释会被忽略）：
+#   Begin Material ... End      -> 材质列表；Material <Name> <TypeId> 后接 Prop 属性。
+#   Begin Model ... End         -> 模型列表；Model <Name> 定义局部坐标系，可跟 Translation / Scale。
+#   Begin Light ... End         -> 光源列表；Point / Area / Directional / Spot 等描述灯光。
+#
+# 坐标系约定（与导入代码一致）：
+#   X 轴:   右为正，左为负
+#   Y 轴:   上为正，下为负
+#   Z 轴:   向远离摄像机（镜头看向 +Z 方向）为正，靠近摄像机为负
+#   单位:   默认以场景内部单位为 1（Cornell Box 中 556 ≈ 室宽度），可按需要缩放。
+#
+# 几何块中常见关键字说明：
+#   Translation <x> <y> <z>   -> 模型整体平移（先局部造型，再整体平移）。
+#   N <x> <y> <z>             -> 法线向量，需为单位向量或会被归一化。
+#   P <x> <y> <z>             -> 参考点或局部原点（Plane 的 P 是矩形的一个角，Sphere 的 P 为球心）。
+#   U/V <x> <y> <z>           -> 平面两条边缘向量，决定矩形的宽与高度方向；长度即边长。
+#   V1/V2/V3                  -> 三角形三个顶点坐标（局部空间，随后再叠加 Translation）。
+#   R <value>                 -> 球半径。
+#
+# 光源块中：
+#   IRV <r> <g> <b>           -> Points/Spots 的光强或 Area/Directional 的辐射/辐照强度。
+#   P <x> <y> <z>             -> 光源位置（对点光源和聚光灯有效）。
+#
+# 下面对每一段做更细致的逐条说明。
+
+Begin Material
+
+# 材质：RedPhong（类型 1 = Phong），用于左墙，X/Y/Z 顺序如上所述。
+Material RedPhong 1
+Prop diffuseColor RGB 0.65 0.05 0.05   # 漫反射颜色，控制墙体“底色”
+Prop specularColor RGB 0.04 0.04 0.04  # 镜面反射基色，越高越亮
+Prop specularEx Float 32               # 高光指数，越大高光越尖锐
+
+# 右墙使用的 Phong 材质，绿色基色。
+Material GreenPhong 1
+Prop diffuseColor RGB 0.12 0.45 0.15
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+# 顶部、底部、后墙共用的白色 Phong 材质。
+Material WhitePhong 1
+Prop diffuseColor RGB 0.73 0.73 0.73
+Prop specularColor RGB 0.04 0.04 0.04
+Prop specularEx Float 32
+
+# PBR 基础材质：WhiteCook（类型 3 = Cook-Torrance）。
+Material WhiteCook 3
+Prop baseColor RGB 0.73 0.73 0.73      # 基础反射颜色；电介质等同于漫反射基色
+Prop roughness Float 1.0               # 表面粗糙度，0 光滑、1 极粗糙
+Prop metallic Float 0.0                # 金属度，0=非金属（仍保留漫反射）
+
+# 四个金属球对应的 Cook-Torrance 参数（基色/粗糙度/金属度）。
+Material TinCook 3
+Prop baseColor RGB 0.72 0.74 0.78
+Prop roughness Float 0.30
+Prop metallic Float 1.0
+
+Material CopperCook 3
+Prop baseColor RGB 0.97 0.63 0.46
+Prop roughness Float 0.20
+Prop metallic Float 1.0
+
+Material CarbonCook 3
+Prop baseColor RGB 0.12 0.12 0.14      # 碳为非金属；baseColor 即漫射色
+Prop roughness Float 0.58
+Prop metallic Float 0.0
+
+Material IronCook 3
+Prop baseColor RGB 0.82 0.84 0.86
+Prop roughness Float 0.34
+Prop metallic Float 1.0
+
+End
+
+Begin Model
+
+# Wall 模型：Cornell Box 的包围盒。Translation 将整个盒子沿 Z 轴正方向（远离摄像机）平移 1028。
+Model Wall
+Translation 0.0 0.0 1028.0             # X=0 不左右偏移；Y=0 不抬升；Z=1028 将墙体推到视野前方
+
+# Plane 通过 P、U、V 定义一个矩形区域：P 为矩形一个角点，U 和 V 是沿矩形两边的向量。
+# 左墙：法线 -X 指向房间内部；U 沿负 Y（即向下 556），V 沿负 Z（向后 556）。
+Plane LeftWall RedPhong
+N  -1.0 0.0 0.0
+P 278.0 278.0 278.0                     # 起始角点（右上前角）
+U 0 -556.0 0                            # 沿 Y 轴向下延伸 556
+V 0 0 -556.0                            # 沿 Z 轴向后延伸 556
+
+# 右墙：法线 +X 指向房间内部，其余与左墙类似。
+Plane RightWall GreenPhong
+N 1.0 0.0 0.0
+P -278.0 278.0 278
+U 0 -556 0
+V 0 0 -556.0
+
+# 顶部：法线 -Y 面向下方；U 沿 -X，V 沿 -Z，均为 556 长度。
+Plane TopWall WhitePhong
+N 0.0 -1.0 0.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 0 -556
+
+# 底部：法线 +Y 指向房间；Y 坐标为 -278 表示位于地面以下。
+Plane BottomWall WhitePhong
+N 0.0 1.0 0.0
+P 278.0 -278.0 278
+U -556 0 0
+V 0 0 -556
+
+# 后墙：法线 -Z 指向摄像机方向；U 沿 -X，V 沿 -Y。
+Plane BackWall WhitePhong
+N 0.0 0.0 -1.0
+P 278.0 278.0 278
+U -556 0 0
+V 0 -556 0
+
+End
+
+Begin Model
+
+# 金属球体均在局部原点创建（P=0,0,0），随后用 Translation 将其放入房间。
+# Translation 的 Y 控制高度：负值向下（接近地板），正值向上；
+# X 控制左右，负值靠左墙、正值靠右墙；Z 控制前后，数值越大越靠后墙。
+
+Model TinSphere
+Translation -100 -228 1100              # 左偏 100，下降 228，前移到 Z=1100
+
+Sphere TinBall TinCook
+N 0 0 1                                  # 初始法线（对于球体仅用于默认朝向，可保持 (0,0,1)）
+P 0 0 0                                  # 局部球心在原点
+R 50                                     # 半径 50（单位同上）
+
+End
+
+Begin Model
+
+Model CarbonSphere
+Translation 100 -150 950                 # 右偏 100，悬空 150，距离后墙更近（Z=950）
+
+Sphere CarbonBall CarbonCook
+N 0 0 1
+P 0 0 0
+R 60
+
+End
+
+Begin Model
+
+Model CopperSphere
+Translation -120 0 850                   # 左偏 120，贴地（Y=0），位置相对靠前
+
+Sphere CopperBall CopperCook
+N 0 0 1
+P 0 0 0
+R 70
+
+End
+
+Begin Model
+
+Model IronSphere
+Translation 120 100 750                  # 右偏 120，抬高 100，更靠近摄像机（Z=750）
+
+Sphere IronBall IronCook
+N 0 0 1
+P 0 0 0
+R 55
+
+End
+
+Begin Model
+
+# 金字塔模型：由 4 个三角面组成。Translation 将整个金字塔放至房间右后方。
+Model Pyramid
+Translation 150 -78 900
+
+# 三角形顶点 V1/V2/V3 的坐标同样遵循 X/Y/Z 顺序；Y=-200 表示靠近地面，V3 的 Y=100 表示尖端向上。
+Triangle Bottom WhiteCook
+N 0 1 0                                  # 底面法线向上
+V1 -50 -200 50
+V2 50 -200 50
+V3 0 -200 -50
+
+Triangle T1 WhiteCook
+N -0.891953 0.0743294 -0.445977
+V1 -50 -200 50
+V2 0 -200 -50
+V3 0 100 0
+
+Triangle T2 WhiteCook
+N 0.891953 0.0743294 -0.445977
+V1 0 -200 -50
+V2 50 -200 50
+V3 0 100 0
+
+Triangle T3 WhiteCook
+N 0 0.164399 0.986394
+V1 -50 -200 50
+V2 50 -200 50
+V3 0 100 0
+
+End
+
+Begin Light
+
+# 点光源：IRV 为白色光强；P 的 Y=273 表示位置靠近顶部，Z=1028 与墙体一致，照亮整个房间。
+Point TopLight
+IRV 1.0 1.0 1.0
+P 0 273 1028
+
+End
